@@ -1,0 +1,82 @@
+{
+  "project": "AI Scam Detector",
+  "privacy_policy_version": "1.0",
+  "deployment_mode": "research_prototype",
+
+  "consent": {
+    "require_analysis_consent": true,
+    "require_history_consent": true,
+    "require_export_consent": true,
+    "allow_consent_withdrawal": true,
+    "default_analysis_consent": false,
+    "default_history_consent": false,
+    "default_export_consent": false
+  },
+
+  "data_storage": {
+    "storage_mode": "session_only",
+    "history_enabled_by_default": false,
+    "maximum_history_records": 100,
+    "store_original_messages": false,
+    "store_raw_urls": false,
+    "store_matched_evidence": false,
+    "automatic_disk_storage": false,
+    "allow_clear_history": true,
+    "allow_delete_individual_record": true,
+    "allow_clear_current_analysis": true
+  },
+
+  "sensitive_data": {
+    "protection_enabled": true,
+    "mask_sensitive_display": true,
+    "mask_exported_sensitive_data": true,
+    "log_original_input": false,
+    "protected_categories": [
+      "email_address",
+      "phone_number",
+      "otp",
+      "password",
+      "bank_account",
+      "card_number",
+      "upi_id",
+      "aadhaar_number",
+      "pan_number",
+      "url_credentials"
+    ]
+  },
+
+  "url_safety": {
+    "offline_analysis_only": true,
+    "allow_website_visits": false,
+    "allow_automatic_url_opening": false,
+    "allow_clickable_suspicious_urls": false,
+    "show_independent_url_warning": true,
+    "elevated_url_warning_threshold": 60
+  },
+
+  "report_export": {
+    "enabled": true,
+    "require_explicit_consent": true,
+    "metadata_only": true,
+    "include_original_message": false,
+    "include_raw_urls": false,
+    "include_matched_evidence": false,
+    "generate_in_memory": true,
+    "prevent_csv_formula_injection": true,
+    "allowed_formats": [
+      "PDF",
+      "CSV",
+      "JSON"
+    ]
+  },
+
+  "safety": {
+    "allow_automatic_blocking": false,
+    "allow_declare_safe": false,
+    "calibrated_probability": false,
+    "real_world_accuracy_established": false,
+    "production_ready": false,
+    "require_research_warning": true,
+    "require_low_risk_disclaimer": true
+  }
+}

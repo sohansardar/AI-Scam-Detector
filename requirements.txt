@@ -1,0 +1,19 @@
+# AI Scam Detector
+# Academic research prototype
+# Direct dependencies from static import analysis
+# Reference environment: Python 3.14.7
+# macOS ARM64
+# Trained models and datasets are not included.
+# Cross-platform installation is not yet verified.
+
+joblib==1.6.0
+matplotlib==3.11.2
+numpy==2.5.5
+pandas==3.1.2
+plotly==7.2.0
+reportlab==5.1.3
+scikit-learn==1.9.1
+seaborn==0.13.2
+streamlit==1.68.0
+tldextract==5.4.0
+validators==0.36.0

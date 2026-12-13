@@ -1,0 +1,94 @@
+{
+    "project": "AI Scam Detector",
+    "phase": "12",
+    "config_version": "1.0",
+    "random_seed": 42,
+    "deployment_mode": "research_prototype",
+
+    "dataset_targets": {
+        "text_messages": 2000,
+        "urls": 2000,
+        "combined_scenarios": 500,
+        "total_samples": 4500
+    },
+
+    "dataset_split": {
+        "development": 0.60,
+        "independent_test": 0.20,
+        "final_test": 0.20,
+        "group_aware_split": true,
+        "stratification_preferred": true,
+        "freeze_test_datasets": true
+    },
+
+    "label_policy": {
+        "text_labels": [
+            "scam",
+            "legitimate",
+            "uncertain"
+        ],
+        "url_labels": [
+            "phishing",
+            "legitimate",
+            "uncertain"
+        ],
+        "exclude_uncertain_from_primary_metrics": true,
+        "report_uncertain_sample_count": true,
+        "require_source_provenance": true,
+        "require_label_evidence": true,
+        "allow_model_generated_ground_truth": false
+    },
+
+    "data_quality": {
+        "remove_exact_duplicates": true,
+        "check_near_duplicates": true,
+        "check_training_overlap": true,
+        "check_previous_evaluation_overlap": true,
+        "check_domain_overlap": true,
+        "check_cross_split_overlap": true,
+        "require_dataset_checksum": true
+    },
+
+    "evaluation_policy": {
+        "evaluate_existing_models_first": true,
+        "preserve_baseline_models": true,
+        "allow_development_set_optimization": true,
+        "allow_independent_test_tuning": false,
+        "allow_final_test_tuning": false,
+        "report_abstentions": true,
+        "report_classification_coverage": true,
+        "report_confidence_intervals": true,
+        "baseline_risk_threshold": 30,
+        "elevated_url_warning_threshold": 60
+    },
+
+    "evaluation_metrics": [
+        "accuracy",
+        "precision",
+        "recall",
+        "f1_score",
+        "specificity",
+        "balanced_accuracy",
+        "false_positive_rate",
+        "false_negative_rate",
+        "confusion_matrix",
+        "classification_coverage",
+        "processing_time"
+    ],
+
+    "privacy_and_safety": {
+        "allow_public_authorized_data": true,
+        "allow_consented_anonymized_data": true,
+        "allow_private_unconsented_data": false,
+        "allow_real_credentials": false,
+        "allow_live_suspicious_url_visits": false,
+        "allow_automatic_url_opening": false,
+        "allow_automatic_blocking": false,
+        "allow_synthetic_data_as_real_world": false,
+        "allow_production_readiness_claim": false
+    },
+
+    "production_ready": false,
+    "real_world_accuracy_established": false,
+    "calibrated_probability": false
+}

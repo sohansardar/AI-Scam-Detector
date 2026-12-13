@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# macOS
+.DS_Store
+
+# Credentials and secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.streamlit/secrets.toml
+credentials.json
+secrets.json
+
+# Private project assets
+data/
+models/
+backups/
+reports/
+notebooks/
+release_staging/
+
+# Model artifacts
+*.pkl
+*.pickle
+*.joblib
+*.pth
+*.pt
+*.h5
+*.keras
+*.onnx
+*.safetensors
+
+# Dataset files
+*.csv
+*.parquet
+*.xlsx
+*.zip
+
+# Logs and temporary files
+*.log
+*.tmp

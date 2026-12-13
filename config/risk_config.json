@@ -1,0 +1,71 @@
+
+{
+    "project_name": "AI Scam Detector",
+    "risk_engine_version": "1.0",
+    "deployment_mode": "research_prototype",
+
+    "risk_weights": {
+        "text_analysis": 0.30,
+        "url_analysis": 0.40,
+        "rule_based_analysis": 0.30
+    },
+
+    "risk_thresholds": {
+        "suspicious": 30,
+        "high_risk": 60,
+        "critical_risk": 80
+    },
+
+    "text_model": {
+        "algorithm": "Linear SVM",
+        "model_path": "models/best_model.pkl",
+        "vectorizer_path": "models/tfidf_vectorizer.pkl",
+        "label_mapping": {
+            "0": "ham",
+            "1": "spam"
+        },
+        "calibrated_probability": false
+    },
+
+    "url_model": {
+        "algorithm": "Random Forest",
+        "model_version": "V2",
+        "config_path": "models/url_model_config.json",
+        "model_path": "models/phishing_url_model_v2.pkl",
+        "classification_threshold": 0.5,
+        "calibrated_probability": false
+    },
+
+    "rule_weights": {
+        "urgency": 10,
+        "financial_request": 15,
+        "credential_request": 25,
+        "otp_request": 25,
+        "prize_or_reward": 10,
+        "account_threat": 15,
+        "suspicious_link": 20,
+        "job_offer_payment": 20,
+        "impersonation_indicator": 15
+    },
+
+    "scoring_policy": {
+        "minimum_score": 0,
+        "maximum_score": 100,
+        "normalize_available_weights": true,
+        "missing_components_as_zero": false,
+        "multiple_url_strategy": "maximum",
+        "score_type": "heuristic_risk_index",
+        "require_review_for_high_risk": true
+    },
+
+    "safety_settings": {
+        "automatic_url_blocking": false,
+        "automatically_open_urls": false,
+        "declare_url_safe": false,
+        "show_explanation": true,
+        "show_model_limitations": true,
+        "require_user_warning": true,
+        "save_sensitive_input": false,
+        "production_ready": false
+    }
+}
